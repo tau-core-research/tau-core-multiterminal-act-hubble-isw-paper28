@@ -9,7 +9,7 @@ All Round-1..Round-8 Referee Gates Verified End-to-End (12/12 Gates PASS, rc = 0
   - Gate 1 (UV Baseline, Plaquette R^3 & SM Higgs xi_H Pinning, PROVEN, k_added = 0):
       Paper 24 Prescription I (w_rh = 0 harmonic minimum, M_1 = 5.6964e12 GeV, eta_seesaw =
       0.030709, Gamma_{N1N1} = 0.4729 GeV, Gamma_tot = 37.006 GeV) -> N_* = 51.412,
-      A_s = 2.1011e-9, n_s = 0.96199 (-0.69s Planck 18; -4.00s ACT DR6), r = 0.00426,
+      A_s = 2.1011e-9, n_s = 0.96251 (-0.57s Planck 18; -3.83s ACT DR6), r = 0.00404,
       first-principles Casas-Ibarra non-thermal leptogenesis eta_B = +6.106e-10 (-0.35s);
       plaquette |dL_{R3}/L_{R2}| = 2.283e-16 |c_3|; conformal xi_H = 1/6 excluded at +1151.7s.
   - Gate 2 (UV Prescription II Three-Branch CW, Pure-Kination & Zero-Parameter Kination-Origin No-Go, PROVEN):
@@ -21,13 +21,13 @@ All Round-1..Round-8 Referee Gates Verified End-to-End (12/12 Gates PASS, rc = 0
       (c)  Pure kination (kappa_eff = 0, f_phi < 1): violates COBE A_s (+18s..+31s) for n_s <= 0.9685.
       (d)  Three-prong zero-parameter kination-origin No-Go: pre-inflationary bounce dilution
            exp(-6 N_*) = 1.07e-134, Ford-Parker gravitational modulus production H_end^2/(96 pi^2 M_Pl^2)
-           = 1.06e-14 N_mod (>5.95e22 / N_mod shortfall vs minimax kination!), and Weyl conformal
+           = 1.06e-14 N_mod (>3.9e22 / N_mod shortfall vs minimax kination!), and Weyl conformal
            scale non-mixability across T_def = diag(+5u, -3u, -u, -u) prove k_{UV,eff} >= 1 strictly!
   - Gate 3 (1D COBE-Locked Two-Field Kination & Leptogenesis Pinch Ceiling, CONDITIONAL, k_UV = 1):
       Fixing 10^9 A_s == 2.1000 locks kappa_eff(f_phi_end) onto a 1D curve; Planck's eta_B =
       (6.12 +- 0.04)e-10 cuts off kination at log10(f_phi) >= -9.608 (5 orders tighter than BBN GWs!),
-      proving n_s <= 0.9729 (2s eta_B) with minimax <0.65s concordance at log10(f_phi) = -8.80:
-      kappa_eff = 0.01121 -> n_s = 0.97216 (-0.61s ACT), eta_B = +6.095e-10 (-0.63s), dN_eff^GW = 1.39e-8.
+      proving n_s <= 0.9733 (2s eta_B) with minimax 0.54s concordance at log10(f_phi) = -8.62:
+      kappa_eff = 0.01098 -> n_s = 0.97239 (-0.54s ACT), eta_B = +6.099e-10 (-0.54s), dN_eff^GW = 7.97e-9.
   - Gate 4 (Two-Channel Single-Metric AeST + OMW Helmholtz Proof, Rolle-KL Obstruction & Dual SL Closure, PROVEN):
       Exact two-channel single-metric action on g_{mu nu} (AeST polarization (u_mu, varphi; 2 a_u = K_u,
       K_psi = 1, l_u = Lambda^{-1/2}, l_nu = hbar / sum m_nu) + OMW horizon director A_mu (-c_acc omega_A^2
@@ -38,7 +38,7 @@ All Round-1..Round-8 Referee Gates Verified End-to-End (12/12 Gates PASS, rc = 0
       single-scalar F(Y,Q) as PROVEN NO-GO) AND Dual eta_u = 0 Stueckelberg-Lorenz Sturm-Liouville
       positivity K_aa > 0 across ALL s_N in (0, inf) (c_T = c_V = c_S = c, Cherenkov == 0).
   - Gate 5 (First-Principles BAO-Wiggle + Massive-nu Fourier sigma_8 & Angular Quadrature, PROVEN):
-      sigma_8^GR = 0.8150 (Presc. I) / 0.8179 (COBE-locked 2-Field), locked kappa_theta = xi_Phi^2
+      sigma_8^GR = 0.8151 (Presc. I) / 0.8181 (COBE-locked 2-Field), locked kappa_theta = xi_Phi^2
       -> sigma_8^WL = 0.8165 (-0.16s ACT DR6) / 0.8195 (+0.17s ACT DR6) vs. unscreened 11.69.
   - Gate 6 (Root-Shot Supervoid ISW No-Go, 2D (k,z) Choquet Ceilings & 650-Shell Supervoid Phase BVP, PROVEN):
       |delta_b(0.50)| == 0.25: unscreened A_ISW^mat = -4.094 (hot-spot NO-GO); 4D Maxwell Weyl shield +
@@ -288,8 +288,18 @@ def verify_gates_1_to_3_uv_sector() -> Dict[str, Any]:
         eps2 = 2.0 * (-(3.0 - eps1) * (xps_f + dlnv_dx(xs_f)) / xps_f)
         h_star = M_INF_GEV * math.sqrt(v_norm(xs_f) / (3.0 - eps1))
         a_s = (h_star**2) / (8.0 * math.pi**2 * M_PL_GEV**2 * eps1) * ((1.0 - (c_sl + 1.0) * eps1 - 0.5 * c_sl * eps2) ** 2)
-        n_s = 1.0 - 2.0 * eps1 - eps2 - 2.0 * eps1**2 - (2.0 * c_sl + 3.0) * eps1 * eps2
-        r = 16.0 * eps1 * (1.0 - c_sl * eps2)
+        # 2026-11-29 audit (N5): complete second-order Hubble-flow expressions (Stewart & Lyth 1993;
+        # Leach, Liddle, Martin & Schwarz 2002, Eq. 18): n_s carries -C*eps2*eps3 and r = 16*eps1*(1 + C*eps2),
+        # with eps3 = d ln(eps2)/dN from the exact background equation (matches Paper 32, Gate 1B).
+        xpps_f = -(3.0 - eps1) * (xps_f + dlnv_dx(xs_f))
+        d2lnv_f = (dlnv_dx(xs_f + 1.0e-5) - dlnv_dx(xs_f - 1.0e-5)) / 2.0e-5
+        xppps_f = (xps_f * xpps_f) * (xps_f + dlnv_dx(xs_f)) - (3.0 - eps1) * (xpps_f + d2lnv_f * xps_f)
+        eps3 = 2.0 * (xppps_f / xps_f - (xpps_f / xps_f) ** 2) / eps2
+        n_s = (
+            1.0 - 2.0 * eps1 - eps2 - 2.0 * eps1**2 - (2.0 * c_sl + 3.0) * eps1 * eps2
+            - c_sl * eps2 * eps3
+        )
+        r = 16.0 * eps1 * (1.0 + c_sl * eps2)
         return dict(
             N_star=n_star, x_star=xs_f, n_s=n_s, A_s=a_s, r=r, T_rh=t_rh,
             H_star=h_star, H_end=h_end, rho_end=rho_end, rho_rh=rho_rh,
@@ -434,7 +444,7 @@ def verify_gates_1_to_3_uv_sector() -> Dict[str, Any]:
     b5_a2_kin = solve_5ode_reheating_and_gw(1.0e-15, p2_thresh_kin["rho_end"], p2_thresh_kin["H_star"])
     assert p2_thresh_kin["A_s"] * 1e9 < 1.66 and b5_a2_kin["Delta_Neff_GW_traj"] > 0.17
 
-    # Also prove Pure-Kination No-Go (kappa_eff = 0, f_phi = 1e-15 at BBN GW limit): violates COBE A_s (+31s) and reaches only n_s = 0.9685!
+    # Also prove Pure-Kination No-Go (kappa_eff = 0, f_phi = 1e-15 at BBN GW limit): violates COBE A_s (+31s) and reaches only n_s = 0.9688!
     b5_k0_kin = solve_5ode_reheating_and_gw(1.0e-15, base["rho_end"], base["H_star"])
     p1_kin_max = solve_inf(0.0, 0.0, ln_a_override=b5_k0_kin["ln_a_end_a0"])
     assert p1_kin_max["n_s"] < 0.969 and p1_kin_max["A_s"] * 1e9 > 3.00
@@ -445,7 +455,7 @@ def verify_gates_1_to_3_uv_sector() -> Dict[str, Any]:
     m_zprime_coeff = 1.5 * g_gut_sq
     kappa_J_gauged_BL = (3.0 * (m_zprime_coeff**2)) / (4.0 * ALPHA_OCSR**2) + kap_F_Ng3
     p2_gauged = solve_inf(kappa_J_gauged_BL, 0.0)
-    assert p2_gauged["n_s"] > 0.982 and p2_gauged["A_s"] > 5.0e-9  # Excluded at +2.99s n_s and +119s A_s!
+    assert p2_gauged["n_s"] > 0.982 and p2_gauged["A_s"] > 5.0e-9  # Excluded at +3.09s n_s and +119s A_s!
 
     # Export exact ODE-computed trajectory across kappa_J in [0, 1.08375] for Figure 1A (ZERO hardcoded plot points!):
     kap_grid = np.concatenate([np.linspace(0.0, kap_P24_thresh, 14), np.geomspace(kap_P24_thresh * 1.08, kappa_J_gauged_BL, 22)])
@@ -487,8 +497,11 @@ def verify_gates_1_to_3_uv_sector() -> Dict[str, Any]:
             "z_eta_B_Planck": round((b1["eta_B"] * 1e10 - 6.12) / 0.04, 2),
         }
 
-    # Minimax simultaneous <0.65s concordance point (log10 f_phi = -8.80 -> -0.61s on ACT n_s AND -0.63s on Planck eta_B, 0.00s on A_s!):
-    bench_2f = eval_cobe_locked_point(-8.80)
+    # Minimax simultaneous concordance point, re-optimized with the complete NLO expressions (2026-11-30):
+    # |z_ns^ACT| = |z_eta_B^Planck| at log10 f_phi = -8.6209; rounded to -8.62 -> -0.54s on ACT n_s AND -0.54s on Planck eta_B, 0.00s on A_s
+    # (the earlier -8.80 gave -0.48s / -0.63s after the NLO correction).
+    bench_2f = eval_cobe_locked_point(-8.62)
+    assert abs(abs(bench_2f["z_ns_ACT"]) - abs(bench_2f["z_eta_B_Planck"])) <= 0.011  # minimax balance to rounding
     assert abs(bench_2f["A_s"] * 1e9 - 2.1000) < 1e-3
     assert abs(bench_2f["z_ns_ACT"]) < 0.70 and abs(bench_2f["z_eta_B_Planck"]) < 0.70
     assert bench_2f["Delta_Neff_GW_trajectory"] < 1e-7
@@ -496,10 +509,10 @@ def verify_gates_1_to_3_uv_sector() -> Dict[str, Any]:
     # Exact 2-sigma Non-Thermal Leptogenesis Ceiling (eta_B == 6.04e-10, 5 orders tighter than BBN GW bound!):
     log10_f_2s = float(brentq(lambda lf: eval_cobe_locked_point(lf)["eta_B_first_principles_5ODE"] * 1e10 - 6.040, -10.2, -9.0, xtol=1e-3))
     ceil_2s = eval_cobe_locked_point(log10_f_2s)
-    assert 0.9727 < ceil_2s["n_s"] < 0.9732  # Falsifiable 2-sigma upper ceiling on n_s!
+    assert 0.9731 < ceil_2s["n_s"] < 0.9736  # Falsifiable 2-sigma upper ceiling on n_s (0.97331 with complete NLO)!
 
     # Export exact 1D COBE-locked pinch curve across log10(f_phi) in [-12.0, 0.0] for Figure 1B:
-    lf_grid = [-0.01, -2.0, -4.0, -6.0, -7.5, -8.2, -8.8, -9.2, -9.58, -10.0, -10.5, -11.0, -11.5, -12.0]
+    lf_grid = [-0.01, -2.0, -4.0, -6.0, -7.5, -8.2, -8.62, -9.2, -9.58, -10.0, -10.5, -11.0, -11.5, -12.0]
     pinch_pts = [eval_cobe_locked_point(lf) for lf in lf_grid]
     cobe_1d_curve = {
         "log10_f_phi": [p["log10_f_phi"] for p in pinch_pts],
@@ -582,7 +595,7 @@ def verify_gates_1_to_3_uv_sector() -> Dict[str, Any]:
     # Three-Prong Zero-Parameter Kination-Origin & Weyl Scheme-Mixing No-Go Theorem (Knot 2c, PROVEN NO-GO):
     #   (1) Pre-inflationary bounce kination (rho_psi ~ a^-6) dilutes across N_* e-folds by exp(-6 N_*) = 1.074e-134.
     #   (2) Ford-Parker total sub-horizon gravitational modulus production (a^-4; super-horizon zero-mode a^-6 is 9x smaller)
-    #       yields rho_psi/(rho_end * N_mod) = H_end^2 / (96 pi^2 M_Pl^2) = 1.0613e-14, falling short of minimax by 5.95e22 / N_mod!
+    #       yields rho_psi/(rho_end * N_mod) = H_end^2 / (96 pi^2 M_Pl^2) = 1.0613e-14, falling short of minimax by 3.9e22 / N_mod (log10 f_phi = -8.62)!
     #   (3) Weyl conformal factor Omega(varphi) fixes one global renormalization scale mu(Phi) across all eigenchannels
     #       of T_def = diag(+5u, -3u, -u, -u), forbidding hybrid Presc. I/II scheme-splitting ((81+1+1)/625 = 83/625).
     bounce_kin_dilution = math.exp(-6.0 * base["N_star"])
@@ -593,7 +606,7 @@ def verify_gates_1_to_3_uv_sector() -> Dict[str, Any]:
     fp_shortfall_2s_ceil = req_kin_ratio_2s_ceil / fp_grav_mod_frac_per_N
     tdef_subleading_quartic_ratio = float(((-3) ** 4 + (-1) ** 4 + (-1) ** 4) / (5**4))
     assert bounce_kin_dilution < 1.0e-130 and fp_grav_mod_frac_per_N < 2.0e-14
-    assert fp_shortfall_minimax > 5.0e22 and abs(tdef_subleading_quartic_ratio - 83.0 / 625.0) < 1.0e-15
+    assert fp_shortfall_minimax > 3.5e22 and abs(tdef_subleading_quartic_ratio - 83.0 / 625.0) < 1.0e-15
 
     return {
         "locked_uv_scales": {
@@ -1715,22 +1728,42 @@ def verify_gates_4_to_6_covariant_ir_and_isw(uv_res: Dict[str, Any]) -> Dict[str
         wd_g = np.einsum("z,zk->k", w_desi_z_2d * g_z_prof, M_desi_zk) / desi_norm_2d
         c_d_g = np.cumsum(wd_g * dl_ch)
         c_v_g = np.cumsum(Wvc_ch * dl_ch)
+        cons_g = [
+            {"type": "ineq", "fun": lambda uv: 0.682 - float(np.dot(c_d_g, uv)), "jac": lambda _uv: -c_d_g},
+            {
+                "type": "ineq",
+                "fun": lambda uv: 1.0 - float(np.dot(dl_ch, a2_k * (_f_choquet(uv) ** 2) + a1_k * _f_choquet(uv))),
+                "jac": lambda uv: -np.cumsum(dl_ch * (2.0 * a2_k * _f_choquet(uv) + a1_k)),
+            },
+        ]
         ro_g = minimize(
             lambda uv: -float(np.dot(c_v_g, uv)),
             np.full(120, 0.002),
             jac=lambda _uv: -c_v_g,
             bounds=[(0.0, 2.0)] * 120,
-            constraints=[
-                {"type": "ineq", "fun": lambda uv: 0.682 - float(np.dot(c_d_g, uv)), "jac": lambda _uv: -c_d_g},
-                {
-                    "type": "ineq",
-                    "fun": lambda uv: 1.0 - float(np.dot(dl_ch, a2_k * (_f_choquet(uv) ** 2) + a1_k * _f_choquet(uv))),
-                    "jac": lambda uv: -np.cumsum(dl_ch * (2.0 * a2_k * _f_choquet(uv) + a1_k)),
-                },
-            ],
+            constraints=cons_g,
             method="SLSQP",
             options={"ftol": 1e-10, "maxiter": 600},
         )
+        if not ro_g.success:
+            # Robustness: SLSQP can stop with a line-search / iteration status on some
+            # spike profiles (scipy >= 1.15). Restart from the last iterate and from
+            # alternative starts; accept only a converged solution.
+            print("SLSQP-DIAG first pass:", ro_g.status, ro_g.message, 1.0 - float(ro_g.fun))
+            for x0_g in (ro_g.x, np.zeros(120), np.full(120, 0.0005), np.full(120, 0.01)):
+                ro_r = minimize(
+                    lambda uv: -float(np.dot(c_v_g, uv)),
+                    np.clip(x0_g, 0.0, 2.0),
+                    jac=lambda _uv: -c_v_g,
+                    bounds=[(0.0, 2.0)] * 120,
+                    constraints=cons_g,
+                    method="SLSQP",
+                    options={"ftol": 1e-10, "maxiter": 3000},
+                )
+                print("SLSQP-DIAG retry:", ro_r.status, ro_r.message, 1.0 - float(ro_r.fun))
+                if ro_r.success:
+                    ro_g = ro_r
+                    break
         assert ro_g.success
         return 1.0 - float(ro_g.fun)
 

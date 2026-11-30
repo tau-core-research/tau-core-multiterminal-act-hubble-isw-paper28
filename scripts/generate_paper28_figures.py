@@ -142,10 +142,10 @@ def make_figures(lang: str = "en") -> None:
                 edgecolors="black", zorder=8)
     ax2.scatter([p3["n_s"]], [p3["eta_B_first_principles_5ODE"] * 1e10], s=130, c="#f59e0b", marker="*",
                 edgecolors="black", zorder=9,
-                label=("Minimax optimum ($-0{,}61\\sigma$ ACT, $-0{,}63\\sigma$ $\\eta_B$)" if hu
-                       else "Minimax optimum ($-0.61\\sigma$ ACT, $-0.63\\sigma$ $\\eta_B$)"))
-    ax2.annotate((f"Minimax ($\\log_{{10}}f_\\phi{{=}}-8{{,}}8$)\n$10^{{10}}\\eta_B{{=}}{num_s(p3['eta_B_first_principles_5ODE']*1e10, '.2f', hu)}$" if hu
-                  else f"Minimax ($\\log_{{10}}f_\\phi{{=}}-8.8$)\n$10^{{10}}\\eta_B{{=}}{p3['eta_B_first_principles_5ODE']*1e10:.2f}$"),
+                label=((f"Minimax optimum (${p3['z_ns_ACT']:+.2f}\\sigma$ ACT, ${p3['z_eta_B_Planck']:+.2f}\\sigma$ $\\eta_B$)").replace(".", "{,}") if hu
+                       else f"Minimax optimum (${p3['z_ns_ACT']:+.2f}\\sigma$ ACT, ${p3['z_eta_B_Planck']:+.2f}\\sigma$ $\\eta_B$)"))
+    ax2.annotate((f"Minimax ($\\log_{{10}}f_\\phi{{=}}-8{{,}}62$)\n$10^{{10}}\\eta_B{{=}}{num_s(p3['eta_B_first_principles_5ODE']*1e10, '.2f', hu)}$" if hu
+                  else f"Minimax ($\\log_{{10}}f_\\phi{{=}}-8.62$)\n$10^{{10}}\\eta_B{{=}}{p3['eta_B_first_principles_5ODE']*1e10:.2f}$"),
                  (p3["n_s"], p3["eta_B_first_principles_5ODE"] * 1e10), xytext=(0.9665, 5.15), fontsize=7.0,
                  ha="center", arrowprops=dict(arrowstyle="->", lw=0.8, color="#d97706"))
 
