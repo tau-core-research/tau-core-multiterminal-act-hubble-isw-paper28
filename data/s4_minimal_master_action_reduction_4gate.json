@@ -1,0 +1,98 @@
+{
+  "suite": "S4_minimal_master_action_reduction_4gate_rev3",
+  "NATURE_LEVEL_CLOSURE": false,
+  "gate1_benchmarks": {
+    "foster_jacobson_2006_cT_sq_and_moving_source_ppn_derived": true,
+    "omw_vorticity_branch_cT_1_alpha1_0_alpha2_0": true,
+    "afshordi_2007_adm_cuscuton_identity_exact": true,
+    "coca_cardano_mu_core_exact": 4.496723027617058,
+    "coca_min_lambda_parallel": 0.9411916845211978,
+    "paper28_planck_free_kappa_c2_identity": 0.0010994052044524497
+  },
+  "theorem_S4_1_varphi_macro_collapse_and_moving_source_ppn": {
+    "vorticity_decomposition_identity_exact": true,
+    "varphi_b1_qu_collapse_tetrad_residual": "0",
+    "max_curved_4d_metric_collapse_residual": 2.831068712794149e-15,
+    "off_shell_unit_norm_lagrange_multiplier_shift_verified": true,
+    "off_shell_A_coeff": "(K_u**2*(Uo_01**2 + Uo_02**2 + Uo_03**2) - 4*dpsi_0**2)/(2*K_u)",
+    "ppn_gamma_all_mu_b": 1,
+    "ppn_alpha1_of_mu_b": "-8 + 8/mu_b",
+    "ppn_alpha2_of_mu_b_at_Kpsi_minus6": "(1 - mu_b)/mu_b",
+    "ppn_alpha1_at_mu_b_1": 0,
+    "ppn_alpha2_at_mu_b_1": 0,
+    "bare_coca_1AU_abs_alpha1_ppn": 1.063041192030823e-14,
+    "bare_coca_1AU_abs_alpha2_ppn": 1.3288014900385287e-15
+  },
+  "theorem_S4_2_and_gate3_svt_hyperbolicity_ell_nu_elimination": {
+    "diffeomorphism_nullspace_dim_unfixed_8x8": 2,
+    "newtonian_vs_unitary_clock_gauge_equivalent": true,
+    "vacuum_det_newtonian_at_Kpsi_minus6": "-4*k**12*(4*k**4 + 4*k**2*m_H**2*mu_b + m_H**4)",
+    "det_H_qs6_min_exact": "-4*k**12*(4*k**4 + 4*k**2*m_H**2*mu_b + m_H**4)",
+    "dynamic_static_uL_and_lth_vanish": true,
+    "single_metric_slip_Phi_eq_Psi": true,
+    "subhorizon_2fluid_jeans_3_coeffs_matched": true,
+    "principal_symbol_coupled_2fluid_schutz_smooth": "-16*k**16*(c_sA_sq*k**2 - omega**2)*(c_sb_sq*k**2 - omega**2)",
+    "principal_symbol_omega_degree": 4,
+    "cold_condensate_csA_zero_limit_smooth": true,
+    "uhecr_gravitational_cherenkov_loss_at_ell_nu_zero": 0.0,
+    "max_fractional_ell_nu_shift_below_1pc_inv": 1.1672803364103744e-44
+  },
+  "theorem_S4_3_director_A_mu_elimination_via_3p1d_cmc_pade": {
+    "unexpelled_linear_cmc_mass_cluster_suppression_nogo": {
+      "R500=1.0Mpc": 0.6149920560288371,
+      "R500=1.2Mpc": 0.702182069678138,
+      "R500=1.5Mpc": 0.7937974270013112
+    },
+    "l_ir_0_mpc": 0.8199040284950964,
+    "twist_free_el_residual_psi_IR": "0",
+    "twist_free_el_residual_phi_N": "0",
+    "supervoid_jacobian_det_match_exact": true,
+    "cluster_expelled_mHloc2_over_mH2": 5.054001655497417e-16,
+    "flrw_delta_G_cosmo_over_G_N": 0.0,
+    "anisotropic_stress_3p1d_zero": true,
+    "bianchi_energy_conservation_exact": true,
+    "T00_Helm_fourier_formula": "0.5 * theta_u^2 * U_k * (k_c^2 + a^2 * dot_theta_u) / (k_c^2 - a^2 * dot_theta_u)",
+    "T00_subhorizon_limit_k_to_inf": "+0.5 * theta_u^2 * U_k",
+    "T00_compact_leaf_limit_k_to_0": "-0.5 * theta_u^2 * <U>",
+    "subhorizon_dot_theta_suppression_at_k_1Mpc_inv": 7.177038146768632e-08,
+    "uniform_bound_for_dot_H_le_0": true,
+    "super_accelerating_dot_H_gt_0_pole_disclosed": "k_phys^2 = 3 * dot(H) when dot(H) > 0",
+    "max_rho_helm_over_rho_crit_for_dot_H_le_0": 2.58326896353526e-10
+  },
+  "theorem_S4_4_c44_tidal_screening_and_honest_component_ledger": {
+    "d2chi_dEzz2_sign_flip_threshold": "T_N = (1/3) * T_c",
+    "ctid_3d_dimless_formula_u_mu": "8*(27*mu_ang**2*u_tid - 18*mu_ang*u_tid - 2)/(3*(3*u_tid + 2)**3)",
+    "ctid_3d_global_supremum_exact_rational": "1/6",
+    "ctid_3d_supremum_attained_at": "mu = cos^2(theta) = 1, u = E_zz^2 / T_c = 2/3 (i.e. T_N = T_c)",
+    "vacuum_det_with_c_tid_omega_independent": true,
+    "det_H6_tid_vac_exact": "-4*k**12*(4*c_tid*k**4*m_H**2 + 4*k**4 + 4*k**2*m_H**2*mu_b + m_H**4)",
+    "bargmann_principal_symbol_with_c_tid": "-8*k**16*(c_sA_sq*k**2 - omega**2)*(2*c_sb_sq*k**2 - c_tid*k**2*rho_b - 2*omega**2)",
+    "schutz_principal_symbol_cold_condensate_with_c_tid": "8*k**16*omega**2*(-9*c_sb_sq*c_tid*omega**2*rho_b + 2*c_sb_sq*k**2 - c_tid*k**2*rho_b - 6*c_tid*omega**2*rho_b - 2*omega**2)",
+    "schutz_principal_symbol_A4_coeff": "3*c_tid*rho_b + 9*c_tid*(c_sA_sq*rho_A + c_sb_sq*rho_b)/2 + 1",
+    "schutz_principal_symbol_C0_coeff": "c_sA_sq*(c_sb_sq - c_tid*rho_b/2)",
+    "baryon_effective_high_k_cs_sq": "c_sb^2 - 4*pi*G*rho_b*c_tid (hyperbolic iff c_sb^2 > 4*pi*G*rho_b*c_tid on T_N > T_c/3 shell)",
+    "warm_ism_tidal_speed_threshold_m_s": 5.797912412108352,
+    "metric_slip_with_T_N": "Psi == Phi preserved at 1PN O(v^2/c^2); 2PN O(a_0^2 r^2 / c^4) tidal metric stress disclosed",
+    "active_grav_components_incl_V_theta_before_S4": 15,
+    "active_grav_components_incl_V_theta_after_S4": 10,
+    "active_grav_components_excl_V_theta_before_S4": 12,
+    "active_grav_components_excl_V_theta_after_S4": 7,
+    "eliminated_independent_variational_components": 5,
+    "eliminated_redundant_scalar_macro_reparameterizations": 1,
+    "eliminated_bare_linear_ell_nu_4th_order_operators": 2
+  },
+  "epistemic_scope": {
+    "varphi_b1_qu_collapse": "PROVEN (exact curved-spacetime pointwise & off-shell lambda_u-shift identity; varphi = 2*psi_IR/K_u was a redundant macro, not an independent DOF)",
+    "moving_source_ppn_on_S_Tau_min": "PROVEN (gamma_PPN == 1; alpha_1^PPN = -8*(mu_b-1)/mu_b, alpha_2^PPN = -(mu_b-1)/mu_b at K_psi=-6 => exact 0 at mu_b=1, < 1e-13 at 1 AU)",
+    "bare_linear_ell_nu_fourth_order_elimination": "PROVEN (K_spin0 == 0 under C43-A2 => zero gravitational Cherenkov mode; smooth 2-fluid Schutz principal symbol degree 4)",
+    "unexpelled_linear_cmc_mass": "PROVEN NO-GO (61.5%-79.4% QUMOND suppression on R_500 = 1.0-1.5 Mpc cluster scales)",
+    "single_vector_cmc_pade_director_elimination": "PROVEN on twist-free sector with exact 3+1D Bianchi conservation nabla_mu T^{mu 0} == 0, zero anisotropic stress, FLRW Delta G_cosmo == 0, sub-horizon O(a^2|dot(theta_u)|/k^2) < 1e-6 suppression, and uniform bound for dot(H) <= 0 (disclosing k->0 compact-leaf sign flip, X_psi > -c_2/kappa_theta multi-body saddle boundary, and dot(H) > 0 spatial Helmholtz pole k_phys^2 = 3*dot(H))",
+    "c44_tidal_principal_symbol_compatibility": "CONDITIONAL on warm-fluid c_sb^2 > 4*pi*G*rho_b*c_tid across T_N > T_c/3 shell (satisfied in warm ISM: 5.80 m/s << 10^4 m/s; strictly cold c_sb=0 dust would turn elliptic at k->oo where c_tid > 0)",
+    "global_nonlinear_3plus1_cauchy_evolution": "OPEN",
+    "canonical_parameter_ledger": "unchanged by S4 (active modified-gravity auxiliary/constraint components reduced 15 -> 10 [-5 independent components: A_mu (4) + lambda_A (1), or 12 -> 7 excl. V_theta^i], plus -1 redundant macro varphi and 2 -> 0 bare linear ell_nu^2 4th-order operators)"
+  },
+  "hygiene": {
+    "zero_hardcoded_user_paths": true,
+    "runtime_s": 88.732
+  }
+}
